@@ -1,0 +1,21 @@
+{
+  "rows_tested": 24441,
+  "accuracy": 0.5650750787610982,
+  "f1_macro": 0.5455426147904817,
+  "precision_fake": 0.5058142650447457,
+  "recall_fake": 0.8701945238314741,
+  "recall_real": 0.3216124760923937,
+  "confusion_matrix_rows_actual_REAL_FAKE": [
+    [
+      4372,
+      9222
+    ],
+    [
+      1408,
+      9439
+    ]
+  ],
+  "mean_confidence": 0.8044374812003151,
+  "share_predicted_FAKE": 0.7635121312548586,
+  "share_actually_FAKE": 0.4438034450308907
+}

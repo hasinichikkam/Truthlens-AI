@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TruthLens AI – AI-Powered Fake News Detection</title>
+  <meta name="description" content="TruthLens AI analyses news text and estimates whether it follows patterns of real or fake news.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#detect">Skip to detector</a>
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <!-- NAVIGATION -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#home" aria-label="TruthLens AI home">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><circle cx="14" cy="14" r="9" fill="none" stroke="url(#lg)" stroke-width="3"/><path d="M21 21l7 7" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/><path d="M10 14l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        TruthLens <b>AI</b>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <nav class="links" id="navLinks" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a class="btn btn-sm" href="#detect">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="pill">AI-powered fake news detection</p>
+        <h1>Don't Just Read the News. Verify It.</h1>
+        <p class="lead">Paste a headline or a full article. TruthLens AI studies its writing patterns and estimates whether it looks like real reporting or misleading content, and shows how confident the model is.</p>
+        <div class="cta-row">
+          <a class="btn" href="#detect">Get Started</a>
+          <a class="btn btn-ghost" href="#features">Explore Features</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="glass doc">
+          <i class="ln w80"></i><i class="ln w60"></i><i class="ln hl w90"></i><i class="ln w70"></i><i class="ln hl w50"></i><i class="ln w85"></i><i class="ln w40"></i>
+          <span class="scan"></span>
+        </div>
+        <div class="lens"><span class="ring r1"></span><span class="ring r2"></span><span class="core">AI</span></div>
+        <span class="chip c1">Sensational tone</span>
+        <span class="chip c2">Writing patterns</span>
+      </div>
+    </section>
+
+    <!-- DETECTOR -->
+    <section class="section wrap" id="detect" aria-labelledby="detectTitle">
+      <div class="head"><h2 id="detectTitle">Check a news story</h2><p>Paste the text below and run the analysis.</p></div>
+      <div class="glass panel">
+        <p id="apiStatus" class="status" role="status" aria-live="polite">Checking the TruthLens backend…</p>
+        <label for="newsInput" class="lbl">News headline or article</label>
+        <textarea id="newsInput" rows="9" maxlength="10000" placeholder="Paste a headline or the full article text here…" aria-describedby="counter inputMsg"></textarea>
+        <div class="tools">
+          <label for="modelSel" class="muted">Model</label>
+          <select id="modelSel" aria-describedby="modelNote">
+            <option value="baseline" data-label="Baseline (TF-IDF + Logistic Regression)">Baseline (TF-IDF + Logistic Regression)</option>
+            <option value="transformer" data-label="Transformer (DistilBERT)">Transformer (DistilBERT)</option>
+          </select>
+          <button type="button" class="btn btn-ghost btn-sm" id="sampleBtn">Try a sample</button>
+        </div>
+        <p id="modelNote" class="muted small">Only models that are trained and available on the server can be selected.</p>
+        <div class="row">
+          <span id="counter" class="muted">0 / 10,000 characters</span>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+            <button type="button" class="btn" id="analyzeBtn">Analyze News</button>
+          </div>
+        </div>
+        <p id="inputMsg" class="msg" role="alert" aria-live="assertive" hidden></p>
+
+        <div id="loading" class="loading" role="status" aria-live="polite" hidden>
+          <span class="spinner"></span><span>Analysing text patterns…</span>
+        </div>
+
+        <article id="result" class="result" aria-live="polite" hidden>
+          <div class="res-top">
+            <div><p class="muted">Prediction</p><p id="verdict" class="verdict">–</p></div>
+            <div class="pct"><span id="pctText">0%</span><small>confidence</small></div>
+          </div>
+          <div class="bar" role="progressbar" aria-label="Confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
+          <h3>Explanation</h3>
+          <p id="explain"></p>
+          <p id="modelUsed" class="muted small"></p>
+          <p class="note">This tool estimates writing patterns, not factual truth.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section wrap" id="how-it-works" aria-labelledby="howTitle">
+      <div class="head"><h2 id="howTitle">How it works</h2><p>From pasted text to a result in three steps.</p></div>
+      <ol class="grid3 steps">
+        <li class="glass card"><span class="num">1</span><h3>Enter news</h3><p>Paste a headline or complete article into the detector.</p></li>
+        <li class="glass card"><span class="num">2</span><h3>AI analyses text</h3><p>Text is cleaned, then scored by a TF-IDF baseline or a fine-tuned transformer that learned wording and style patterns.</p></li>
+        <li class="glass card"><span class="num">3</span><h3>View prediction</h3><p>Get a REAL or FAKE estimate with a confidence score and the model that produced it.</p></li>
+      </ol>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section wrap" id="features" aria-labelledby="featTitle">
+      <div class="head"><h2 id="featTitle">Built for clarity</h2><p>Everything you need to judge a story quickly.</p></div>
+      <div class="grid3">
+        <div class="glass card"><span class="ico">🧠</span><h3>AI-powered text analysis</h3><p>Learns word and phrase patterns from thousands of labelled news articles.</p></div>
+        <div class="glass card"><span class="ico">📊</span><h3>Confidence score</h3><p>Every prediction comes with a percentage so you know how sure the model is.</p></div>
+        <div class="glass card"><span class="ico">💡</span><h3>Explainable predictions</h3><p>Word-level explanations of what influenced a result are planned for a future version.</p></div>
+        <div class="glass card"><span class="ico">⚡</span><h3>Fast analysis</h3><p>Results arrive in seconds, even for long articles.</p></div>
+        <div class="glass card"><span class="ico">🎯</span><h3>Honest uncertainty</h3><p>Low-confidence results are marked uncertain instead of forced into REAL or FAKE.</p></div>
+        <div class="glass card"><span class="ico">✨</span><h3>Simple interface</h3><p>Paste, click, read. No account or setup needed.</p></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section wrap" id="about" aria-labelledby="aboutTitle">
+      <div class="glass about">
+        <h2 id="aboutTitle">About TruthLens AI</h2>
+        <p>Misleading stories spread faster than corrections. TruthLens AI helps readers pause before sharing by estimating whether a text resembles writing patterns often linked to suspicious news, such as exaggerated claims and emotional pressure.</p>
+        <p>Under the hood the plan is a TF-IDF baseline compared against a fine-tuned transformer, cleaned of source tags that cause shortcut learning, and tested on a second dataset to measure real-world generalisation.</p>
+        <p>It is a decision aid, not a judge. The result tells you what the text resembles. It does not confirm whether the claims are true, so always check trusted sources too.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div><p class="logo">TruthLens <b>AI</b></p><p class="muted">An AI-powered fake news detection system that estimates whether text follows real or fake news patterns.</p></div>
+      <nav aria-label="Footer"><a href="#home">Home</a><a href="#how-it-works">How It Works</a><a href="#about">About</a><a href="#features">Features</a><a href="#detect">Get Started</a></nav>
+    </div>
+    <p class="wrap disclaimer">AI predictions are estimates based on learned text patterns and do not independently verify factual truth.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

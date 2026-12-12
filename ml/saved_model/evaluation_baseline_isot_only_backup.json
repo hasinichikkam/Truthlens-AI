@@ -1,0 +1,133 @@
+{
+  "model": "baseline_isot_only_backup.joblib",
+  "isot_test": {
+    "accuracy": 0.9813227580913394,
+    "roc_auc": 0.9982133746753344,
+    "pr_auc_fake": 0.9980949183112404,
+    "ece": 0.0565,
+    "confusion_matrix_rows_actual_REAL_FAKE": [
+      [
+        4189,
+        50
+      ],
+      [
+        96,
+        3482
+      ]
+    ],
+    "calibration": [
+      {
+        "confidence_range": "50%-60%",
+        "articles": 175,
+        "avg_confidence": 0.5542,
+        "actual_accuracy": 0.6171
+      },
+      {
+        "confidence_range": "60%-70%",
+        "articles": 201,
+        "avg_confidence": 0.658,
+        "actual_accuracy": 0.7861
+      },
+      {
+        "confidence_range": "70%-80%",
+        "articles": 340,
+        "avg_confidence": 0.7542,
+        "actual_accuracy": 0.9412
+      },
+      {
+        "confidence_range": "80%-90%",
+        "articles": 1015,
+        "avg_confidence": 0.8604,
+        "actual_accuracy": 0.9892
+      },
+      {
+        "confidence_range": "90%-100%",
+        "articles": 6086,
+        "avg_confidence": 0.9646,
+        "actual_accuracy": 0.9992
+      }
+    ],
+    "error_rate_by_length": [
+      {
+        "length": "under 500 chars",
+        "articles": 647,
+        "error_rate": 0.0046
+      },
+      {
+        "length": "500 to 1500 chars",
+        "articles": 1571,
+        "error_rate": 0.0146
+      },
+      {
+        "length": "over 1500 chars",
+        "articles": 5599,
+        "error_rate": 0.0214
+      }
+    ]
+  },
+  "welfake_test": {
+    "accuracy": 0.5648823674071646,
+    "roc_auc": 0.6619664173759496,
+    "pr_auc_fake": 0.5853655324071649,
+    "ece": 0.2398,
+    "confusion_matrix_rows_actual_REAL_FAKE": [
+      [
+        2167,
+        4628
+      ],
+      [
+        680,
+        4724
+      ]
+    ],
+    "calibration": [
+      {
+        "confidence_range": "50%-60%",
+        "articles": 1521,
+        "avg_confidence": 0.5502,
+        "actual_accuracy": 0.5201
+      },
+      {
+        "confidence_range": "60%-70%",
+        "articles": 1837,
+        "avg_confidence": 0.6513,
+        "actual_accuracy": 0.5362
+      },
+      {
+        "confidence_range": "70%-80%",
+        "articles": 1961,
+        "avg_confidence": 0.7519,
+        "actual_accuracy": 0.511
+      },
+      {
+        "confidence_range": "80%-90%",
+        "articles": 2555,
+        "avg_confidence": 0.8528,
+        "actual_accuracy": 0.5499
+      },
+      {
+        "confidence_range": "90%-100%",
+        "articles": 4325,
+        "avg_confidence": 0.9549,
+        "actual_accuracy": 0.6261
+      }
+    ],
+    "error_rate_by_length": [
+      {
+        "length": "under 500 chars",
+        "articles": 845,
+        "error_rate": 0.2189
+      },
+      {
+        "length": "500 to 1500 chars",
+        "articles": 1664,
+        "error_rate": 0.348
+      },
+      {
+        "length": "over 1500 chars",
+        "articles": 9690,
+        "error_rate": 0.4689
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_tags_removed": true,
+  "accuracy": 0.9813227580913394,
+  "precision_fake": 0.9858437146092865,
+  "recall_fake": 0.9731693683622136,
+  "f1_fake": 0.979465541490858,
+  "f1_macro": 0.9811687163108912,
+  "confusion_matrix_rows_actual_REAL_FAKE": [
+    [
+      4189,
+      50
+    ],
+    [
+      96,
+      3482
+    ]
+  ],
+  "train_rows": 31267,
+  "test_rows": 7817,
+  "sklearn_version": "1.10.0"
+}

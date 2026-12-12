@@ -1,0 +1,23 @@
+# Python environment and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Large datasets: download them yourself (see README)
+ml/data/
+ml/colab_data/
+
+# Models: only the small live baseline model is committed (the backend needs it)
+ml/saved_model/*.joblib
+!ml/saved_model/baseline_pipeline.joblib
+ml/saved_model/transformer/
+*.safetensors
+*.zip
+
+# Local files
+.env
+.vscode/
+Thumbs.db
+.DS_Store
+requirements_backup.txt
