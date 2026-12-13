@@ -63,3 +63,30 @@ Place `True.csv`, `Fake.csv` and `WELFake_Dataset.csv` in `ml/data/raw/`.
 - DistilBERT model: https://huggingface.co/chikkamhasini29/truthlens-distilbert
 
 The deployed site uses the TF-IDF baseline. The DistilBERT model runs locally because the free server has 512 MB of RAM. The first request may take up to a minute while the free server wakes up.
+## Run locally (with DistilBERT)
+
+The deployed site offers only the TF-IDF baseline. DistilBERT runs on your own computer.
+
+1. Clone the repo and install the dependencies:
+   ```
+   git clone https://github.com/hasinichikkam/Truthlens-AI.git
+   cd Truthlens-AI
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+   pip install torch transformers
+   ```
+2. Get the DistilBERT model. Either place its files in `ml/saved_model/transformer/`, or set this variable before starting the server so it is downloaded from Hugging Face (about 270 MB):
+   ```
+   set TRANSFORMER_REPO=chikkamhasini29/truthlens-distilbert
+   ```
+3. Start the backend:
+   ```
+   cd Backend
+   uvicorn App.main:app --port 8080
+   ```
+4. Open `http://127.0.0.1:8080/health`. It should show `"transformer": true`.
+5. In VS Code, open `frontend/index.html` and click **Go Live** (Live Server extension). The page opens at `http://127.0.0.1:5500`, and `script.js` automatically connects to the local backend, so no code change is needed.
+6. Choose **Transformer (DistilBERT)** in the dropdown.
+
+The first DistilBERT request can take 10 to 60 seconds while the model loads. On Mac or Linux, use `source venv/bin/activate` instead of `venv\Scripts\activate`.
