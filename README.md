@@ -29,7 +29,7 @@ Models were tested on held-out articles they never saw during training.
 | B: TF-IDF, trained on ISOT + half of WELFake | 97.19% | 89.58% | 0.055 |
 | C: DistilBERT, fine-tuned for 2 epochs | 99.78% | 97.93% | 0.016 |
 
-[Confirm and edit: Model C was trained on ISOT only / ISOT + half of WELFake, using text cleaned of source tags.]
+[Model C (DistilBERT) used the same training data as Model B: ISOT plus half of WELFake, with source tags removed.]
 
 On the 12,199 WELFake test articles (6,795 real, 5,404 fake):
 
@@ -58,15 +58,8 @@ Calibration error is the expected calibration error (ECE) on the WELFake test se
 
 Place `True.csv`, `Fake.csv` and `WELFake_Dataset.csv` in `ml/data/raw/`.
 
-## Run locally (Windows)
+- Live site: https://truthlens-ai.chikkamhasini.workers.dev
+- Backend API: https://truthlens-ai-c8um.onrender.com
+- DistilBERT model: https://huggingface.co/chikkamhasini29/truthlens-distilbert
 
-```
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-cd Backend
-uvicorn App.main:app --reload --port 8080
-```
-
-Then open `frontend/index.html` with VS Code Live Server. `API_URL` in `frontend/script.js` must be `http://127.0.0.1:8080`.
-
+The deployed site uses the TF-IDF baseline. The DistilBERT model runs locally because the free server has 512 MB of RAM. The first request may take up to a minute while the free server wakes up.
