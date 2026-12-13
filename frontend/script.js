@@ -7,12 +7,12 @@
 
   /* ---------- Config ---------- */
   const CONFIG = {
-    API_URL: 'http://127.0.0.1:8080',   // change this if your uvicorn port changes
+    API_URL: "https://truthlens-ai-c8um.onrender.com",   // change this if your uvicorn port changes
     MIN_CHARS: 20,
     MAX_CHARS: 10000,
     UNCERTAIN_BELOW: 60,                // below this confidence the page says UNCERTAIN
-    PREDICT_TIMEOUT_MS: 30000,
-    HEALTH_TIMEOUT_MS: 6000
+    PREDICT_TIMEOUT_MS: 120000,   // the first transformer request loads a 268 MB model
+    HEALTH_TIMEOUT_MS: 45000      // a sleeping free server can take about 30 seconds to wake up
   };
   const OCR = {
     SCRIPT_URL: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
