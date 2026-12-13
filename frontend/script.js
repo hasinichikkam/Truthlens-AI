@@ -7,7 +7,9 @@
 
   /* ---------- Config ---------- */
   const CONFIG = {
-    API_URL: "https://truthlens-ai-c8um.onrender.com",   // change this if your uvicorn port changes
+    API_URL: (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+  ? 'http://127.0.0.1:8080'
+  : 'https://truthlens-ai-c8um.onrender.com',   // change this if your uvicorn port changes
     MIN_CHARS: 20,
     MAX_CHARS: 10000,
     UNCERTAIN_BELOW: 60,                // below this confidence the page says UNCERTAIN
