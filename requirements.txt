@@ -1,4 +1,6 @@
 fastapi
 uvicorn
+scikit-learn==1.10.0
 joblib
-scikit-learn
+numpy
+pandas
